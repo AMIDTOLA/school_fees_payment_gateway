@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Payment Failed | PFES</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fef5f5 0%, #f0e8e8 100%);
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .redirect-container {
+            max-width: 550px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            text-align: center;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .failure-header {
+            background: linear-gradient(135deg, #8B1E1E 0%, #A52A2A 100%);
+            padding: 32px 28px;
+        }
+
+        .failure-icon {
+            font-size: 56px;
+            margin-bottom: 12px;
+        }
+
+        .failure-header h2 {
+            color: white;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .failure-header p {
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+        }
+
+        /* Content */
+        .content {
+            padding: 32px 28px;
+        }
+
+        /* Message */
+        .message {
+            margin-bottom: 28px;
+        }
+
+        .message h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #8B1E1E;
+            margin-bottom: 12px;
+        }
+
+        .message p {
+            font-size: 14px;
+            color: #4a5a6a;
+            line-height: 1.6;
+        }
+
+        /* DIB Card - VERY NOTICEABLE */
+        .dib-card {
+            background: linear-gradient(135deg, #0a5c7e 0%, #0e4d6b 100%);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 15px 30px -10px rgba(10, 92, 126, 0.4);
+            border: 2px solid #FFD700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dib-card::before {
+            content: '★';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 80px;
+            opacity: 0.1;
+            color: #FFD700;
+        }
+
+        .dib-card::after {
+            content: 'RECOMMENDED';
+            position: absolute;
+            top: 12px;
+            right: -35px;
+            background: #FFD700;
+            color: #0a5c7e;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 40px;
+            transform: rotate(45deg);
+            letter-spacing: 1px;
+        }
+
+        .dib-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .dib-icon {
+            font-size: 42px;
+        }
+
+        .dib-text h4 {
+            color: #FFD700;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .dib-text p {
+            color: rgba(255,255,255,0.8);
+            font-size: 11px;
+        }
+
+        .dib-card-number {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 12px;
+            margin: 16px 0;
+            font-family: monospace;
+            font-size: 18px;
+            letter-spacing: 2px;
+            color: white;
+        }
+
+        .dib-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .dib-chip {
+            font-size: 28px;
+        }
+
+        .dib-network {
+            font-size: 24px;
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        .recommend-text {
+            font-size: 13px;
+            color: white;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        /* Alternative Banks */
+        .alt-banks {
+            margin: 24px 0 20px 0;
+            text-align: left;
+        }
+
+        .alt-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6c7a8a;
+            margin-bottom: 12px;
+        }
+
+        .bank-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .bank-item {
+            background: #f0f4f8;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #4a5a6a;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: #0a5c7e;
+            border: none;
+            border-radius: 60px;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary:hover {
+            background: #084a66;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 2px solid #dce2e8;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6c7a8a;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #0a5c7e;
+            color: #0a5c7e;
+        }
+
+        .footer {
+            background: #f8fafc;
+            padding: 16px 28px;
+            font-size: 11px;
+            color: #8a9aaa;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="redirect-container">
+    <div class="failure-header">
+        <div class="failure-icon">⚠️</div>
+        <h2>Payment Not Processed</h2>
+        <p>Your transaction could not be completed</p>
+    </div>
+
+    <div class="content">
+        <div class="message">
+            <h3>Payment Failed</h3>
+            <p>The payment could not be processed with the card you provided. This may be due to banking restrictions, insufficient funds, or issuer policies.</p>
+        </div>
+
+        <!-- DIB CARD - HIGHLY NOTICEABLE -->
+        <div class="dib-card">
+            <div class="dib-logo">
+                <div class="dib-icon">🏦</div>
+                <div class="dib-text">
+                    <h4>Dubai Islamic Bank</h4>
+                    <p>Preferred Payment Method</p>
+                </div>
+            </div>
+            <div class="dib-card-number">
+                ••••  ••••  ••••  DIB
+            </div>
+            <div class="dib-card-footer">
+                <div class="dib-chip">💳</div>
+                <div class="dib-network">DIB Secure</div>
+            </div>
+            <div class="recommend-text">
+                ✅ STRONGLY RECOMMENDED - Use your DIB card for instant approval
+            </div>
+        </div>
+
+        <div class="alt-banks">
+            <div class="alt-title">Other accepted banks (may have longer processing):</div>
+            <div class="bank-list">
+                <span class="bank-item">Sharjah Islamic Bank</span>
+                <span class="bank-item">Bank of Baroda (UAE)</span>
+                <span class="bank-item">Mashreq Bank</span>
+                <span class="bank-item">Emirates NBD</span>
+            </div>
+        </div>
+
+        <button class="btn-primary" id="retryBtn">
+            🔄 TRY AGAIN WITH DIB CARD
+        </button>
+
+        <button class="btn-secondary" id="contactBtn">
+            📞 Contact Support
+        </button>
+    </div>
+
+    <div class="footer">
+        For assistance, contact Accounts@pfes.ae
+    </div>
+</div>
+
+<script>
+    // Retry button - go back to try with DIB card
+    document.getElementById('retryBtn').addEventListener('click', function() {
+        window.history.back();
+    });
+
+    // Contact button
+    document.getElementById('contactBtn').addEventListener('click', function() {
+        window.location.href = "mailto:Accounts@pfes.ae?subject=Payment Failed - Assistance Needed";
+    });
+</script>
+</body>
+</html>
